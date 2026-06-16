@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+dist/
+build/
+.DS_Store
+*.log
+.turbo/
+.next/
+.expo/
+*.apk
+*.aab
+android/
+ios/
+packages/*/node_modules/
+packages/*/.turbo/

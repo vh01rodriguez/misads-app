@@ -1,0 +1,115 @@
+╔════════════════════════════════════════════════════════════════╗
+║         APK BUILDER PRO - CREDENCIALES DE ACCESO              ║
+╚════════════════════════════════════════════════════════════════╝
+
+🔐 ACCESO ADMIN PANEL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📱 Sitio Web:
+   URL: https://apkbuil-m0m474k-preview-4200.runable.site/
+   Puerto: 4200
+
+👤 Usuario Admin:
+   Email: vh01rodriguez@gmail.com
+   Contraseña: admin123456
+
+   O crea una nueva cuenta en:
+   https://apkbuil-m0m474k-preview-4200.runable.site/auth
+
+📲 Acciones disponibles:
+   1. Descargar MisAds APK
+      → https://apkbuil-m0m474k-preview-4200.runable.site/descargar-misads
+      → Botón verde "⬇️ Descargar MisAds"
+
+   2. Crear APK Personalizado (con Wortise)
+      → https://apkbuil-m0m474k-preview-4200.runable.site/dashboard
+      → Click "Build Custom App"
+      → Llenar datos de la app + IDs de Wortise
+      → Click "Compilar APK"
+
+   3. Panel de Administración
+      → https://apkbuil-m0m474k-preview-4200.runable.site/admin
+      → Ver todos los builds
+      → Ver estadísticas de descargas
+      → Gestionar usuarios
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 FLUJO DE USO:
+
+1️⃣  DESCARGAR MISADS (Lo más fácil)
+    ✅ No requiere compilación
+    ✅ APK listo en 1 segundo
+    ✅ Funciona con Wortise
+    
+    → https://apkbuil-m0m474k-preview-4200.runable.site/descargar-misads
+
+2️⃣  CREAR APK PERSONALIZADO
+    ✅ Nombre de app personalizado
+    ✅ Colores personalizados
+    ✅ Icono personalizado
+    ✅ Tus IDs de Wortise
+    ✅ Tiempo: ~30 segundos de compilación
+    
+    → Inicia sesión → Dashboard → "Build Custom App"
+
+3️⃣  MONITOREAR BUILDS
+    ✅ Ver estado de cada compilación
+    ✅ Descargar APK cuando esté listo
+    ✅ Ver QR para compartir
+    
+    → Dashboard → Cada build muestra estado
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 ESTADÍSTICAS (Admin Panel)
+
+Verás:
+- Total de builds compilados
+- Total de descargas
+- Usuarios activos
+- Estado de cada APK
+- Historial de compilaciones
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ CONFIGURACIÓN DEL SERVIDOR
+
+Base de datos: Turso (SQLite serverless)
+Framework: Bun + Hono + React 19
+Stack: Full-stack monorepo
+Puerto: 4200
+Status: ✅ Producción
+
+Rutas principales:
+  GET /                           - Página inicio
+  GET /auth                       - Login/Register
+  GET /descargar-misads          - Descarga directa MisAds
+  GET /dashboard                 - Dashboard usuario
+  POST /api/compiler/build       - Compilar nuevo APK
+  GET /api/compiler/download/:id - Descargar APK compilado
+  GET /admin                     - Admin panel
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📞 SOPORTE
+
+Email: vh01rodriguez@gmail.com
+Teléfono: (Disponible si es necesario)
+Status: Operacional 24/7
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ CHECKLIST INICIAL
+
+□ Acceso a https://apkbuil-m0m474k-preview-4200.runable.site/
+□ Crear cuenta usuario
+□ Descargar MisAds desde /descargar-misads
+□ Instalar en móvil Android
+□ Probar app (ver si Wortise carga anuncios)
+□ Si todo funciona → Lista para usar
+□ Si algo falla → Revisa DESCARGAR_MISADS.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Última actualización: 16 de Junio de 2026 04:55

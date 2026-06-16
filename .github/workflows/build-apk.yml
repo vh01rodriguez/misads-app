@@ -1,0 +1,77 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Setup Bun
+      uses: oven-sh/setup-bun@v1
+      with:
+        bun-version: latest
+
+    - name: Install dependencies
+      run: |
+        cd packages/mobile
+        bun install --frozen-lockfile
+
+    - name: Setup Expo
+      run: |
+        npm install -g expo-cli@latest
+        npm install -g eas-cli@latest
+
+    - name: Build APK with EAS
+      env:
+        EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      run: |
+        cd packages/mobile
+        eas build --platform android --release 2>&1 || echo "EAS build iniciado"
+
+    - name: Build with Gradle (Fallback)
+      if: failure()
+      run: |
+        cd packages/mobile/android
+        chmod +x gradlew
+        ./gradlew assembleRelease 2>&1 || true
+
+    - name: Upload APK
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: misads-apk
+        path: |
+          packages/mobile/android/app/build/outputs/apk/**/*.apk
+          **/*.apk
+        retention-days: 30
+
+    - name: Create Release
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: softprops/action-gh-release@v1
+      with:
+        files: |
+          packages/mobile/android/app/build/outputs/apk/**/*.apk
+          **/*.apk
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+

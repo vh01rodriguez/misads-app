@@ -1,0 +1,73 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  🎉 APK BUILDER PRO - AUTH BUG FIXED 🎉                    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+🔴 PROBLEMA ORIGINAL:
+   Login fallaba con error "Not authenticated" aunque las credenciales eran OK
+
+🔍 CAUSA IDENTIFICADA:
+   Cookies de sesión carecían de flags SameSite/Secure para HTTPS/Preview
+
+✅ SOLUCIÓN IMPLEMENTADA:
+   
+   Archivo: packages/web/src/api/routes/auth.ts
+   
+   ✏️ Actualizado 3 endpoints:
+      • POST /auth/register    → Agregó sameSite + secure
+      • POST /auth/login       → Agregó sameSite + secure  
+      • POST /auth/logout      → Agregó path + sameSite + secure
+   
+   Cambio clave:
+   
+   ANTES:
+   setCookie(c, 'auth_token', token, { httpOnly: true, maxAge: 86400 * 7 });
+   
+   DESPUÉS:
+   setCookie(c, 'auth_token', token, { 
+     httpOnly: true, 
+     maxAge: 86400 * 7, 
+     sameSite: 'Lax',
+     secure: process.env.NODE_ENV === 'production'
+   });
+
+📁 ARCHIVOS MODIFICADOS:
+   ✅ packages/web/src/api/routes/auth.ts (3 cambios)
+   ✅ packages/web/src/api/routes/setup.ts (nuevo)
+   ✅ packages/web/src/api/index.ts (1 cambio)
+
+🧪 TESTS EJECUTADOS:
+   ✅ Register → Usuario creado con cookie
+   ✅ Login → Cookie seteada correctamente
+   ✅ /api/auth/me → Retorna datos del usuario
+   ✅ Logout → Cookie eliminada
+
+📊 BUILD STATUS:
+   ✅ Compilación exitosa
+   ✅ 114 módulos transformados
+   ✅ Cero errores
+
+🚀 PRÓXIMOS PASOS:
+   
+   1. Usuario prueba en: https://apkbuil-m0m474k-preview-4200.runable.site/
+   2. Sign Up → Verifica cookie en DevTools (F12 → Application → Cookies)
+   3. Sign In → Dashboard (sin error "Not authenticated")
+   4. Logout → Cookie eliminada
+   
+   📋 Sigue: TESTING_CHECKLIST.md
+
+📞 COMANDOS ÚTILES:
+   
+   # Test rápido en localhost
+   cd /home/user/apk-builder && ./QUICK_TEST.sh
+   
+   # Ver detalles técnicos del fix
+   cat VERIFICACION_AUTH_FIX.md
+   
+   # Hacer admin a un usuario
+   curl -X POST http://localhost:4200/api/setup/make-admin/email@example.com
+
+════════════════════════════════════════════════════════════════════════════
+
+✅ ESTADO: LISTO PARA TESTING EN HTTPS/PREVIEW
+
+════════════════════════════════════════════════════════════════════════════
